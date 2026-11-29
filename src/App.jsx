@@ -337,7 +337,7 @@ const copy = {
     complete: 'إتمام الطلب',
     close: 'إغلاق',
     namePlaceholder: 'اسمك', phonePlaceholder: '+249 …',
-    orderMessage: 'مرحباً أولارا للهدايا! أود تأكيد تفاصيل طلبي:',
+    orderMessage: 'مرحباً Olara Gifts! أود تأكيد تفاصيل طلبي:',
     labels: ['الاسم', 'الهاتف', 'الهدية', 'المناسبة', 'الرسالة', 'الاستلام', 'ملاحظات', 'الدفع'],
     deliveryChoices: ['توصيل', 'استلام'],
   },
@@ -453,7 +453,7 @@ function App() {
 
   return (
     <div className="site-shell min-h-screen w-full" dir="ltr">
-      <motion.div
+      {/* <motion.div
         className="butterfly-flight"
         aria-hidden="true"
         data-testid="animation-butterfly"
@@ -468,7 +468,14 @@ function App() {
         }}
       >
         <img src={`${assets}butterfly.png`} alt="" draggable="false" />
-      </motion.div>
+      </motion.div> */}
+      <div
+        className="butterfly-flight"
+        aria-hidden="true"
+        data-testid="animation-butterfly"
+      >
+        <img src={`${assets}butterfly.png`} alt="" draggable="false" />
+      </div>
 
       <motion.header
         className="topbar"
@@ -549,13 +556,13 @@ function App() {
             <motion.h1 id="hero-title" variants={heroItemVariants}>{t.title}</motion.h1>
             <motion.p className="hero-script" variants={heroItemVariants}>
               {t.slogan}{' '}
-              <motion.span
+              {/* <motion.span
                 style={{ display: 'inline-block' }}
                 animate={{ scale: [1, 1.22, 1] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
               >
                 ♡
-              </motion.span>
+              </motion.span> */}
             </motion.p>
             <motion.p className="hero-arabic arabic" dir="rtl" variants={heroItemVariants}>{t.arabicLine}</motion.p>
           </motion.div>

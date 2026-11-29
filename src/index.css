@@ -22,7 +22,7 @@
   --destructive-foreground: 0 0% 100%;
   --ring: 293 75% 27%;
   --radius: 1rem;
-  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-sans: 'Cairo', sans-serif;
   --app-font-serif: 'Playfair Display', serif;
   --app-font-mono: 'DM Sans', sans-serif;
 }
@@ -33,7 +33,7 @@ button, input, textarea, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 .arabic { font-family: 'Noto Naskh Arabic', serif; }
 .site-shell { min-height: 100dvh; overflow: hidden; background: #f8e8ef; }
-.butterfly-flight { position:fixed;z-index:2;left:14%;top:44%;width:clamp(34px,4.5vw,58px);pointer-events:none;opacity:.88;filter:drop-shadow(0 3px 7px #4a1a5b33);animation:butterfly-tour 48s cubic-bezier(.45,0,.55,1) infinite;will-change:left,top,transform; }
+/* .butterfly-flight { position:fixed;z-index:2;left:14%;top:44%;width:clamp(34px,4.5vw,58px);pointer-events:none;opacity:.88;filter:drop-shadow(0 3px 7px #4a1a5b33);animation:butterfly-tour 48s cubic-bezier(.45,0,.55,1) infinite;will-change:left,top,transform; }
 .butterfly-flight img { display:block;width:100%;height:auto;user-select:none;animation:butterfly-flutter .78s ease-in-out infinite alternate;transform-origin:50% 46%; }
 @keyframes butterfly-tour {
   0% { left:14%;top:44%;transform:rotate(-55deg) scale(.86); }
@@ -50,7 +50,92 @@ button, a { -webkit-tap-highlight-color: transparent; }
   98% { left:17%;top:55%;transform:rotate(275deg) scale(.87); }
   100% { left:14%;top:44%;transform:rotate(305deg) scale(.86); }
 }
-@keyframes butterfly-flutter { from { transform:rotate(-3deg) scaleY(.94) skewX(-1deg); } to { transform:rotate(3deg) scaleY(1.03) skewX(1deg); } }
+@keyframes butterfly-flutter { from { transform:rotate(-3deg) scaleY(.94) skewX(-1deg); } to { transform:rotate(3deg) scaleY(1.03) skewX(1deg); } } */
+.butterfly-flight {
+  position: fixed;
+  z-index: 2;
+  left: 14%;
+  top: 44%;
+  width: clamp(34px, 4.5vw, 58px);
+  pointer-events: none;
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 8px #4a1a5b33);
+  /* سرعة الحركة 22 ثانية بدل 48 */
+  animation: butterfly-tour 22s ease-in-out infinite;
+  will-change: left, top, transform;
+}
+
+.butterfly-flight img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  /* رفرفة سريعة وطبيعية للأجنحة */
+  animation: butterfly-flutter 0.28s ease-in-out infinite alternate;
+  transform-origin: 50% 50%;
+}
+
+/* مسار طيران طبيعي يمين وشمال بدون ما تقلب رأسها لتحت */
+@keyframes butterfly-tour {
+  0% {
+    left: 14%;
+    top: 44%;
+    transform: scaleX(1) rotate(12deg) scale(0.9);
+  }
+  15% {
+    left: 32%;
+    top: 24%;
+    transform: scaleX(1) rotate(22deg) scale(0.95);
+  }
+  30% {
+    left: 55%;
+    top: 18%;
+    transform: scaleX(1) rotate(8deg) scale(1);
+  }
+  45% {
+    left: 78%;
+    top: 30%;
+    transform: scaleX(1) rotate(18deg) scale(1.02);
+  }
+  /* هنا بتلف وشها للشمال عشان ترجع بدون ما تنقلب */
+  50% {
+    left: 80%;
+    top: 36%;
+    transform: scaleX(-1) rotate(15deg) scale(1.02);
+  }
+  65% {
+    left: 60%;
+    top: 56%;
+    transform: scaleX(-1) rotate(24deg) scale(0.98);
+  }
+  80% {
+    left: 34%;
+    top: 64%;
+    transform: scaleX(-1) rotate(10deg) scale(0.93);
+  }
+  95% {
+    left: 16%;
+    top: 50%;
+    transform: scaleX(-1) rotate(18deg) scale(0.9);
+  }
+  /* بترجع تلف وشها لليمين للبداية */
+  100% {
+    left: 14%;
+    top: 44%;
+    transform: scaleX(1) rotate(12deg) scale(0.9);
+  }
+}
+
+/* حركة الرفرفة: ضم وفتح الأجنحة */
+@keyframes butterfly-flutter {
+  0% {
+    transform: scaleX(1) scaleY(1) rotate(-3deg);
+  }
+  100% {
+    transform: scaleX(0.62) scaleY(1.05) rotate(4deg);
+  }
+}
+
 .topbar { min-height: 82px; display:flex; align-items:center; justify-content:space-between; gap:28px; padding:10px clamp(20px,5vw,76px); background:rgba(255,246,249,.85); border-bottom:1px solid rgba(101,40,103,.1); position:relative; z-index:2; }
 .brand-logo { width:146px; height:60px; object-fit:contain; mix-blend-mode:multiply; }
 .nav-links { display:flex; align-items:center; justify-content:center; gap:clamp(18px,3vw,42px); font-size:13px; font-weight:600; color:#46204c; }
@@ -130,7 +215,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: linear-gradient(90deg, #560d5e 0%, #4a0752 55%, #65136e 100%);
   border-radius: 0 999px 999px 0;
   padding: 11px 28px 11px 22px;
-  font-family: 'Playfair Display', Georgia, serif;
+  /* font-family: 'Playfair Display', Georgia, serif; */
+  font-family: 'Cairo, san-serif';
   font-size: 23px;
   font-weight: 500;
   font-style: italic;
