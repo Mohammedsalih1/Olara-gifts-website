@@ -154,14 +154,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .eyebrow { display:flex; align-items:center; gap:10px; color:#8d5a80; text-transform:uppercase; letter-spacing:.2em; font-size:10px; font-weight:700; margin-bottom:14px; }
 .eyebrow:before { content:""; width:28px;height:1px;background:#bb8aaf; }
 .hero h1 { font:400 clamp(68px,7.4vw,92px)/1.05 'Great Vibes',cursive; letter-spacing:0; color:#38113f; margin:0; }
-.hero-script { font:400 clamp(32px,4vw,46px)/1.1 'Great Vibes',cursive; margin:7px 0 14px; color:#592264; white-space:nowrap; }
-.hero-script span { color:#8d2c85; font-size:1.4em; }
+.hero h1,
+.hero .hero-script,
+.hero .hero-arabic {
+  color: var(--hero-heading-color, inherit) !important;
+  opacity: 1 !important;
+}
+.hero-script {  font:400 clamp(32px,4vw,46px)/1.1 'Great Vibes',cursive; margin:7px 0 14px; color:#592264; white-space:nowrap; }
+.hero-script span {  color:#38113f; font-size:1.2em; }
 .hero-arabic { font-size:19px; margin:0; color:#4b2451; }
 .hero-mark { position:absolute; right:6.5%; bottom:46px; background:#651b6e; color:#fff4f9; border-radius:999px; padding:13px 25px; font:italic 500 20px 'Playfair Display',serif; box-shadow:0 8px 20px #35133d38; }
 .content-wrap { max-width:1350px; margin:-2px auto 0; padding:0 clamp(20px,4.5vw,68px) 34px; position:relative; z-index:1; }
 .main-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(380px,.92fr); gap:28px; align-items:start; }
 .collection { padding-top:10px; }
-.section-title { display:flex; align-items:center; justify-content:center; gap:16px; margin:0 auto 16px; color:#fff; background:#681b70; border-radius:999px; width:max-content; min-width:185px; padding:8px 23px; font:italic 500 23px 'Playfair Display',serif; box-shadow:0 7px 16px #5d1c6533; }
+.collection h2 {font-family: 'cairo', sans-serif;}
+.section-title { font-family: 'cairo', sans-serif; display:flex; align-items:center; justify-content:center; gap:16px; margin:0 auto 16px; color:#fff; background:#681b70; border-radius:999px; width:max-content; min-width:185px; padding:8px 23px; font:italic 500 23px 'Playfair Display',serif; box-shadow:0 7px 16px #5d1c6533; }
 .section-title:before,.section-title:after { content:""; width:30px;height:1px;background:#d9bbd0; position:absolute; transform:translateX(-126px); }
 .section-title:after { transform:translateX(126px); }
 .gift-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
@@ -171,7 +178,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .gift-label { min-height:36px; display:flex; align-items:center; justify-content:space-between; color:#fff6fb; background:#65196e; padding:7px 12px 7px 15px; font-size:12px; font-weight:600; }
 .gift-label button { display:grid; place-items:center; background:none; border:0; color:#fcecf4; cursor:pointer; padding:3px; }
 .gift-label svg { width:17px;height:17px; }
-.order-card { border:1px solid #eed9e4; background:rgba(255,248,250,.94); border-radius:28px; padding:25px clamp(20px,3vw,34px) 24px; box-shadow:0 12px 34px #5721531d; position:relative; }
+.order-card {font-family: 'cairo', sans-serif; border:1px solid #eed9e4; background:rgba(255,248,250,.94); border-radius:28px; padding:25px clamp(20px,3vw,34px) 24px; box-shadow:0 12px 34px #5721531d; position:relative; }
 /* .order-heading { display:flex; align-items:center; justify-content:center; gap:0; margin-top:-44px; margin-bottom:9px; }
 .order-icon { width:56px;height:56px; display:grid;place-items:center;border-radius:50%; background:#681b70;color:white;box-shadow:0 0 0 8px #f8e8ef; }
 .order-icon svg {width:28px;height:28px}
@@ -261,7 +268,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .perk { display:flex;align-items:center;gap:9px;font-size:12px;white-space:nowrap; }
 .perk svg { width:20px;height:20px;color:#edc676; }
 .footer-thanks { font:400 34px 'Great Vibes',cursive; }
-.footer-thanks span { color:#e3bd68; }
+.footer-thanks span { color: white; }
 .overlay { position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#26092ba8;backdrop-filter:blur(3px);overflow:hidden; }
 .brand-mark-animation { position:absolute;left:50%;top:50%;width:92px;height:92px;transform:translate(-50%,-50%); }
 .brand-mark-o { position:absolute;inset:0;display:grid;place-items:center;border:3px solid #e2bd69;border-radius:50%;color:#f4d987;font:400 69px/.9 'Great Vibes',cursive;text-shadow:0 3px 12px #18071d66;box-shadow:0 0 32px #e2bd6944,inset 0 0 20px #e2bd6922;opacity:0;transform:scale(.12) rotate(-100deg);animation:form-brand-o 2.15s cubic-bezier(.2,.8,.2,1) forwards; }
@@ -298,7 +305,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 @media(max-width:700px) {
  .topbar {flex-wrap:wrap;gap:8px;padding:8px 16px 10px}
- .brand-logo {width:102px;height:48px}
+ .brand-logo {width:120px;height:70px}
  .top-actions {margin-left:auto}
  .nav-links {order:3;width:100%;justify-content:space-around;padding:5px 0 1px;border-top:1px solid #ead4e1}
  .nav-links a {gap:5px;font-size:11px}
