@@ -2682,12 +2682,12 @@ import {
 
 const assets = '/assets/';
 const products = [
-  { key: 'bouquet', image: 'gift-1.jpeg', en: 'Flower Bouquet', ar: 'باقة زهور' },
+  { key: 'bouquet', image: 'gift-1.jpeg', en: 'box', ar: ' بوكس مخصص' },
   { key: 'giftbox', image: 'gift-2.jpeg', en: 'Gift Box', ar: 'صندوق هدايا' },
-  { key: 'arrangement', image: 'gift-3.jpeg', en: 'Luxury Arrangement', ar: 'تنسيق فاخر' },
+  { key: 'arrangement', image: 'gift-3.jpeg', en: 'Luxury box', ar: 'بوكس فاخر' },
   { key: 'personalized', image: 'gift-4.jpeg', en: 'Personalized Gifts', ar: 'هدايا مخصصة' },
-  { key: 'personalized', image: 'gift-5.jpeg', en: 'Personalized Gifts', ar: 'هدايا مخصصة' },
-  { key: 'personalized', image: 'gift-6.jpeg', en: 'Personalized Gifts', ar: 'هدايا مخصصة' },
+  { key: 'personalized', image: 'gift-5.jpeg', en: 'Bridal gift wrapping', ar: "تغليف شيلة" },
+  { key: 'personalized', image: 'gift-6.jpeg', en: 'Engagement gift packaging', ar: "تزيين شيلة" },
   { key: 'personalized', image: 'gift-7.jpeg', en: 'Personalized Gifts', ar: 'هدايا مخصصة' },
 ];
 
@@ -2732,10 +2732,10 @@ const copy = {
     deliveryChoices: ['Delivery', 'Pickup'],
   },
   ar: {
-    home: 'الرئيسية', gifts: 'هدايانا', about: 'وعدنا لكم', contact: 'تواصل معنا', orders: 'طلباتي',
+    home: 'الرئيسية', gifts:"الهدايا", about: 'وعدنا لكم', contact: 'تواصل معنا', orders: 'طلباتي',
     eyebrow: 'فرحة صغيرة، بتفاصيل جميلة', title: 'أولارا للهدايا', slogan: 'نهدي أكثر · بكل حب', arabicLine: 'لأن أجمل المشاعر تستحق أجمل التفاصيل!',
     heroBadge: 'صُنعت للحظتك المميزة',
-    collection: 'هدايانا', order: 'اطلب هديتك', intro: 'أخبرنا بما تفكر فيه، وسنجعله هدية مميزة.',
+    collection: 'الهدايا', order: 'اطلب هديتك', intro: 'أخبرنا بما تفكر فيه، وسنجعله هدية مميزة.',
     name: 'الاسم الكامل', phone: 'رقم الهاتف',
     giftType: 'نوع الهدية', giftPlaceholder: 'اختر نوع الهدية',
     country: 'الدولة', countryPlaceholder: 'اختر الدولة',
