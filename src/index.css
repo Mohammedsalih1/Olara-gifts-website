@@ -327,7 +327,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
  .footer-perks {justify-content:center;gap:12px}
  .perk {font-size:10px;gap:5px}
  .perk svg {width:17px;height:17px}
- .footer-thanks {font-size:25px}
+ .footer-thanks {font-size:20px}
 }
 @media(max-width:420px) {
  .form-grid {grid-template-columns:1fr;gap:11px}
