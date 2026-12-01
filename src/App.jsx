@@ -3363,7 +3363,7 @@ function App() {
           <motion.div className="perk" whileHover={{ y: -3 }} transition={{ duration: 0.2 }}><Truck /><SmoothText langKey={lang}>{t.fast}</SmoothText></motion.div>
         </div>
         <div className="footer-thanks"> <SmoothText langKey={lang}>{t.thanks}</SmoothText> </div>
-        <span id="contact" className="footer-contact" data-testid="text-contact">0116340339</span>
+        <span id="contact" className="footer-contact" data-testid="text-contact">0116340339 للاستفسار والدعم</span>
       </motion.footer>
 
       <AnimatePresence>
