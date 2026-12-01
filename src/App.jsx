@@ -2697,18 +2697,18 @@ const countryOptions = [
 ];
 
 const paymentOptions = [
-  { id: 'bankak', en: 'Bankak', ar: 'بنكك', image: 'payment-bankak.jpg' },
-  { id: 'fawry', en: 'Fawry', ar: 'فوري', image: 'payment-fawry.png' },
-  { id: 'oocash', en: 'O-Cash', ar: 'أو كاش', image: 'payment-oocash.jpg' },
-  { id: 'instapay', en: 'InstaPay', ar: 'إنستا باي', image: 'payment-instapay.jpg' },
-  { id: 'vodafone', en: 'Vodafone Cash', ar: 'فودافون كاش', image: 'payment-vodafone-cash.jpg' },
-  { id: 'cash', en: 'Pay cash', ar: 'ادفع كاش', image: 'cash-pay.jpg' },
+  { id: 'bankak', en: 'Bankak', ar: 'بنكك'},
+  { id: 'fawry', en: 'Fawry', ar: 'فوري',  },
+  { id: 'oocash', en: 'O-Cash', ar: 'أو كاش'},
+  { id: 'instapay', en: 'InstaPay', ar: 'إنستا باي' },
+  { id: 'vodafone', en: 'Vodafone Cash', ar: 'فودافون كاش'},
+  { id: 'cash', en: 'Pay cash', ar: 'ادفع كاش'},
 ];
 
 const copy = {
   en: {
     home: 'Home', gifts: 'Our Gifts', about: 'Our Promise', contact: 'Contact', orders: 'My Orders',
-    eyebrow: 'A little joy, beautifully wrapped', title: 'Olara Gifts', slogan: 'Give More · With Love', arabicLine: 'لأن أجمل المشاعر تستحق أجمل التفاصيل!',
+    eyebrow: 'A little joy, beautifully wrapped', title: 'Olara Gifts', slogan: 'Give More With Love', arabicLine: 'لأن أجمل المشاعر تستحق أجمل التفاصيل!',
     heroBadge: 'Made for your moment',
     collection: 'Our Gifts', order: 'Order Your Gift', intro: 'Tell us what you have in mind and we’ll make it personal.',
     name: 'Full Name', phone: 'Phone Number',
@@ -2733,7 +2733,7 @@ const copy = {
   },
   ar: {
     home: 'الرئيسية', gifts:"الهدايا", about: 'وعدنا لكم', contact: 'تواصل معنا', orders: 'طلباتي',
-    eyebrow: 'فرحة صغيرة، بتفاصيل جميلة', title: 'أولارا للهدايا', slogan: 'نهدي أكثر · بكل حب', arabicLine: 'لأن أجمل المشاعر تستحق أجمل التفاصيل!',
+    eyebrow: 'فرحة صغيرة، بتفاصيل جميلة', title: 'أولارا للهدايا', slogan: 'نهدي أكثر بكل حب', arabicLine: 'لأن أجمل المشاعر تستحق أجمل التفاصيل!',
     heroBadge: 'صُنعت للحظتك المميزة',
     collection: 'الهدايا', order: 'اطلب هديتك', intro: 'أخبرنا بما تفكر فيه، وسنجعله هدية مميزة.',
     name: 'الاسم الكامل', phone: 'رقم الهاتف',
@@ -2821,8 +2821,8 @@ function SmoothText({ langKey, children, className = '', dir, style }) {
 
 function App() {
   const [lang, setLang] = useState('en');
-  const [payment, setPayment] = useState('');
-  const [paymentError, setPaymentError] = useState(false);
+  // const [payment, setPayment] = useState('');
+  // const [paymentError, setPaymentError] = useState(false);
   const [stage, setStage] = useState('idle');
   const [customerName, setCustomerName] = useState('');
   const [isMobile, setIsMobile] = useState(() =>
@@ -2852,12 +2852,12 @@ function App() {
     if (!form.reportValidity()) {
       return;
     }
-    if (!payment) {
-      setPaymentError(true);
-      document.getElementById('payment-methods')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-    setPaymentError(false);
+    // if (!payment) {
+    //   setPaymentError(true);
+    //   document.getElementById('payment-methods')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    //   return;
+    // }
+    // setPaymentError(false);
     const formData = new FormData(form);
     setCustomerName(String(formData.get('name') || '').trim());
     setStage('flying');
@@ -2880,6 +2880,11 @@ function App() {
     const matchedCountry = countryOptions.find((item) => item.id === countryId);
     const countryLabel = matchedCountry ? matchedCountry[lang] : countryId;
 
+    // payments
+    const paymentId = String(data.get('payment-method') || '');
+    const matchedPayment = paymentOptions.find((option) => option.id === paymentId);
+    const paymentLabel = matchedPayment ? matchedPayment[lang] : paymentId || '—';
+
     const details = [
       `${formT.labels[0]}: ${data.get('name')}`,
       `${formT.labels[1]}: ${data.get('phone')}`,
@@ -2889,7 +2894,8 @@ function App() {
       `${formT.labels[5]}: ${data.get('message') || '—'}`,
       `${formT.labels[6]}: ${formT.deliveryChoices[fulfillmentIndex]}`,
       `${formT.labels[7]}: ${data.get('notes') || '—'}`,
-      `${formT.labels[8]}: ${paymentOptions.find((option) => option.id === payment)?.[lang] || payment}`,
+      // `${formT.labels[8]}: ${paymentOptions.find((option) => option.id === payment)?.[lang] || payment}`,
+      `${formT.labels[8]}: ${paymentLabel}`,
     ];
     return `${formT.orderMessage}\n\n${details.join('\n')}`;
   };
@@ -3259,7 +3265,7 @@ function App() {
                     </div>
                   </div>
 
-                  <div className="field full" id="payment-methods">
+                  {/* <div className="field full" id="payment-methods">
                     <span className="group-label"><SmoothText langKey={lang}>{formT.payment}</SmoothText> <span className="required">*</span></span>
                     <div className="payment-grid" role="radiogroup" aria-label={formT.payment} aria-required="true">
                       {paymentOptions.map((option) => (
@@ -3299,6 +3305,31 @@ function App() {
                         </motion.div>
                       )}
                     </AnimatePresence>
+                  </div> */}
+                  <div className="field full" id="payment-methods">
+                    <label htmlFor="payment-method">
+                      <SmoothText langKey={lang}>{formT.payment}</SmoothText>{' '}
+                      <span className="required">*</span>
+                    </label>
+                    <div className="select-wrap">
+                      <PackageCheck aria-hidden="true" />
+                      <select
+                        id="payment-method"
+                        name="payment-method"
+                        required
+                        defaultValue=""
+                        data-testid="select-payment-method"
+                      >
+                        <option value="" disabled>
+                          {formT.paymentPlaceholder}
+                        </option>
+                        {paymentOptions.map((option) => (
+                          <option key={option.id} value={option.id}>
+                            {rtl ? option.ar : option.en}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
                 </div>
 

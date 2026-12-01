@@ -161,7 +161,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   opacity: 1 !important;
 }
 .hero-script {  font:400 clamp(32px,4vw,46px)/1.1 'Great Vibes',cursive; margin:7px 0 14px; color:#592264; white-space:nowrap; }
-.hero-script span {  color:#38113f; font-size:1.2em; }
+.hero-script span {  color:#38113f; font-size:1em; }
 .hero-arabic { font-size:19px; margin:0; color:#4b2451; }
 .hero-mark { position:absolute; right:6.5%; bottom:46px; background:#651b6e; color:#fff4f9; border-radius:999px; padding:13px 25px; font: 500 20px 'cairo', san-serif; box-shadow:0 8px 20px #35133d38; }
 .content-wrap { max-width:1350px; margin:-2px auto 0; padding:0 clamp(20px,4.5vw,68px) 34px; position:relative; z-index:1; }
