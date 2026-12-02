@@ -2664,6 +2664,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  PhoneCall,
   Facebook,
   Instagram,
   Gift,
@@ -2901,7 +2902,7 @@ function App() {
   };
 
   const continueToWhatsApp = () => {
-    const url = `https://wa.me/249112211378?text=${encodeURIComponent(messageForWhatsApp())}`;
+    const url = `https://wa.me/249116340339?text=${encodeURIComponent(messageForWhatsApp())}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -3363,7 +3364,7 @@ function App() {
           <motion.div className="perk" whileHover={{ y: -3 }} transition={{ duration: 0.2 }}><Truck /><SmoothText langKey={lang}>{t.fast}</SmoothText></motion.div>
         </div>
         <div className="footer-thanks"> <SmoothText langKey={lang}>{t.thanks}</SmoothText> </div>
-        <span id="contact" className="footer-contact" data-testid="text-contact">0116340339 للاستفسار والدعم</span>
+        <span id="contact" className="footer-contact flex gap-2" data-testid="text-contact">0116340339 للاستفسار والدعم <PhoneCall /></span>
       </motion.footer>
 
       <AnimatePresence>
